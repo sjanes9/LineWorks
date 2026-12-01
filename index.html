@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Linework Diagrams</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Linework">
+<meta name="application-name" content="Linework">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
 /* ================= DESIGN TOKENS (single source of truth) ================= */
 :root{
@@ -588,7 +597,7 @@ button{cursor:pointer}
 
 /* ============================== constants ============================== */
 const SVGNS='http://www.w3.org/2000/svg';
-const APP_VERSION='1.23.0';
+const APP_VERSION='1.24.0';
 const SCHEMA=1;
 const KEY_DOC='linework.doc', KEY_SCHEMA='linework.schema', KEY_PREFS='linework.prefs';
 const LEGACY_KEYS=['linework.diagram']; // older key names migrate forward on load
@@ -6997,7 +7006,7 @@ async function exportPdf(all){
 
 /* ============================== menus & context menu ============================== */
 const MENUS={
-  file:[['New diagram','newDoc'],['New from template...','templates'],['Duplicate page','duplicatePage'],['Open...','openJson','Ctrl+O'],['Save','save','Ctrl+S'],['Save as...','saveAs','Ctrl+Shift+S'],['Import Visio or Lucid file...','openJson'],['Import device pictures from Visio...','devpic:visio'],'-',['Export SVG','exportSvg'],['Export PNG','exportPng'],['Export PDF (this page)','exportPdf'],['Export PDF (all pages)','exportPdfAll'],'-',['Load sample diagram','loadSample'],['Load sample: motor control and P&ID','loadSample2'],['Load sample: mind map and org chart','loadSample3'],['Import CSV data...','importData'],['Version history...','versions']],
+  file:[['New diagram','newDoc'],['New from template...','templates'],['Duplicate page','duplicatePage'],['Open...','openJson','Ctrl+O'],['Save','save','Ctrl+S'],['Save as...','saveAs','Ctrl+Shift+S'],['Import Visio or Lucid file...','openJson'],['Import device pictures from Visio...','devpic:visio'],'-',['Install as app...','installApp'],'-',['Export SVG','exportSvg'],['Export PNG','exportPng'],['Export PDF (this page)','exportPdf'],['Export PDF (all pages)','exportPdfAll'],'-',['Load sample diagram','loadSample'],['Load sample: motor control and P&ID','loadSample2'],['Load sample: mind map and org chart','loadSample3'],['Import CSV data...','importData'],['Version history...','versions']],
   edit:[['Undo','undo','Ctrl+Z'],['Redo','redo','Ctrl+Shift+Z'],'-',['Cut','cut','Ctrl+X'],['Copy','copy','Ctrl+C'],['Paste','paste','Ctrl+V'],['Duplicate','duplicate','Ctrl+D'],['Delete','delete','Del'],'-',['Select all','selectAll','Ctrl+A'],['Select all shapes','selectShapes'],['Select all lines','selectLines'],['Select same fill color','selectSameFill'],'-',['Edit text','editText','Enter'],['Add text to line','addLineText'],['Copy format','copyStyle','Ctrl+Shift+C'],['Paste format','pasteStyle','Ctrl+Shift+V'],'-',['Attach link','openLink','Ctrl+K'],['Add reaction','openReactions'],'-',['Find and replace','find','Ctrl+F']],
   insert:[['Template pages...','templates'],['Picture...','insertImage'],['Text box','insertText'],['Sticky note','insertNote'],['Page','addPage'],'-',['Icons...','showIcons'],['Freehand drawing (pen)','pen']],
   arrange:[['Bring to front','front','Ctrl+Shift+]'],['Bring forward','forward','Ctrl+]'],['Send backward','backward','Ctrl+['],['Send to back','back','Ctrl+Shift+['],'-',['Group','group','Ctrl+G'],['Ungroup','ungroup','Ctrl+Shift+G'],'-',['Align left','alignL'],['Align center','alignC'],['Align right','alignR'],['Align top','alignT'],['Align middle','alignM'],['Align bottom','alignB'],'-',['Distribute horizontally','distH'],['Distribute vertically','distV'],'-',['Rotate 90\u00b0 clockwise','rotate','Alt+R'],['Rotate 90\u00b0 counterclockwise','rotateCcw','Alt+Shift+R'],['Flip horizontal','flipH'],['Flip vertical','flipV'],'-',['Match width','matchW'],['Match height','matchH'],['Match size','matchSize'],'-',['Lock / unlock','toggleLock','Ctrl+Shift+L'],['Swap line endpoints','swapEnds']],
@@ -7219,6 +7228,7 @@ function showHelp(){
     el('p',{text:'Double-click a topic to edit it; all of its text is selected, so typing replaces it. The edit box takes the topic\'s own colours, so light text on a dark topic stays readable. Mind map topics and org chart boxes grow with their text as you type, up to 280 px wide, then wrap and grow taller; they never shrink below the size they were given (resize one by hand to set a new size). A topic that grows toward its branch pushes the branch along. Turn this off, or on for any other shape, with Resize to fit text in the Text section.'}),
     el('p',{text:'Select a topic to see a blue + beside it: it adds a child that copies the topic\'s other children (shape, size, colours and connector). If the topic has no children yet, the new one copies the closest relatives at the same depth (counted along the lines from the central topic): cousins in the same branch first, even folded ones, then topics in other branches, and failing that the topic itself. It starts at the smallest size of the topics it copies and fits its own text, the same as the topics already there. If it would land on another box, the map makes room: branches after it move down just enough, and if a long branch above hangs past its own topic, the new topic and everything after it move down below that branch. The same happens when a topic grows as you type. It then opens for typing. On a page with a dark background colour, text that has no colour of its own is shown light so it stays readable. Tab and Enter do the same for a child and a sibling. Adding a topic no longer rearranges the map; use Tidy layout when you want it rearranged.'}),
     el('p',{text:'Folding and unfolding a branch keeps your arrangement: the branch comes back exactly where it was. If you move a folded topic, its hidden branch moves with it. A branch that an older version left sitting on top of its topic is put back beside it the next time you open that topic.'}),
+    el('h3',{text:'Install as an app (phone, tablet or computer)'}),el('p',{text:'When Linework is opened from its own web address (for example a GitHub Pages copy), it can be installed like an app: it gets its own icon, opens full screen without the browser bars, and works offline. Choose File, Install as app, or use the browser menu (Chrome on Android: \u22ee then Add to home screen, then Install; Samsung Internet: \u2261 then Add page to, then Home screen). Your diagrams are kept in that app\'s own storage, separate from any other copy of Linework you have opened in a browser, so move diagrams between them with File, Save and File, Open. Installing does not work from inside the Claude viewer.'}),
     el('h3',{text:'Format painter'}),el('p',{text:'It works like the Format Painter in Word and PowerPoint. Select the shape or line whose look you want (with several selected, the first one counts), then click Format on the toolbar (also in the right-click menu and the Arrange panel). The pointer becomes a brush: click a shape or line, or drag the brush across several to paint them all at once. One click on Format paints once; double-click Format to keep painting, then press Esc or click Format again to stop. Shapes take fill, border, text formatting and corners; a basic shape also takes the outline (rectangle, rounded, ellipse and so on); mind map and org boxes also take the size. Lines take colour, width, pattern, routing and arrowheads. Keyboard: Ctrl+Shift+C copies the format of the selection and Ctrl+Shift+V pastes it onto everything selected (Ctrl+Alt+C and Ctrl+Alt+V do the same).'}),el('p',{text:'Select the shape or line whose look you want, then click Format painter on the toolbar (also in the right-click menu and the Arrange panel). The cursor changes; click another shape or line to give it the same look. Click the button twice quickly, or double-click it, to keep painting several items; press Esc or click empty canvas to stop. Shapes take fill, border, text formatting and corners; a basic shape also takes the outline (rectangle, rounded, ellipse and so on); mind map and org boxes also take the size. Lines take colour, width, pattern, routing and arrowheads. Ctrl+Alt+C and Ctrl+Alt+V still copy and paste a style.'}),
     el('h3',{text:'Device pictures from a Visio file'}),
     el('p',{text:'File, Import device pictures from Visio (or the button under Device picture) reads the pictures in a .vsdx file, such as a page of Rockwell stencil drawings, and lists each one with its shape or master name. A name that matches a catalog number, like CMS20DP for 1783-CMS20DP, is picked for you; pick the device for the others or leave them on Skip. EMF and WMF pictures cannot be shown in a browser and are skipped. With Pictures fill the device shape on, the drawing becomes the whole device shape (no title bar), sized to the drawing, with the port pins still along the edges and the catalog number below. Turn this on or off per device under Device picture. The pictures are saved in the diagram and, with Remember on, used for new diagrams in this browser.'}),
@@ -7287,7 +7297,7 @@ const CMDS={
   front:()=>reorder('front'), back:()=>reorder('back'), forward:()=>reorder('forward'), backward:()=>reorder('backward'),
   setDefaultLine:()=>{ const L=selItems().find(isLine); if(!L){ toast('Select a line first.'); return; } page().lineDef=lineLook(L); commit(); invalidate({props:true}); toast('New lines on this page will look like this one'); },
   clearDefaultLine:()=>{ delete page().lineDef; commit(); invalidate({props:true}); toast('New lines use the normal defaults again'); },
-  toggleLock, copyStyle, pasteStyle, formatPainter:()=>{ if(S.painter){ if(!S.painter.sticky&&Date.now()-S.painter.t<450){ S.painter.sticky=true; toast('Format painter stays on: click shapes or lines to paint them. Esc or a click on empty canvas stops.'); return; } endPainter(); } else startPainter(false); }, swapEnds, present:startPresent, find:openFind, versions:showVersions,
+  installApp, toggleLock, copyStyle, pasteStyle, formatPainter:()=>{ if(S.painter){ if(!S.painter.sticky&&Date.now()-S.painter.t<450){ S.painter.sticky=true; toast('Format painter stays on: click shapes or lines to paint them. Esc or a click on empty canvas stops.'); return; } endPainter(); } else startPainter(false); }, swapEnds, present:startPresent, find:openFind, versions:showVersions,
   matchW:()=>matchSize('w'), matchH:()=>matchSize('h'), matchSize:()=>matchSize('wh'),
   addChild:()=>{ const s=selItems()[0]; addFamilyChild(s,false); }, addSibling:()=>{ const s=selItems()[0]; addFamilyChild(s,true); }, tidyFamily, loadSample3:loadFamilySample,
   modePan:()=>{ S.prefs.dragMode='pan'; savePrefs(); invalidate({chrome:true}); toast('Drag empty canvas to pan. Shift+drag draws a selection box.'); },
@@ -7339,7 +7349,27 @@ function runCmd(name){
 }
 
 /* ============================== chrome ============================== */
-function applyTheme(){ document.documentElement.setAttribute('data-theme',S.prefs.theme==='dark'?'dark':'light'); }
+function applyTheme(){ document.documentElement.setAttribute('data-theme',S.prefs.theme==='dark'?'dark':'light');
+  try{ const m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content',getComputedStyle(document.documentElement).getPropertyValue('--panel').trim()||'#ffffff'); }catch(e){} }
+/* ============================== installable app (PWA) ==============================
+   When the page is served on its own (https or localhost, not inside another page's frame), register the
+   service worker in sw.js so it opens offline, and offer File > Install as app when the browser allows it.
+   Inside the Claude artifact viewer none of this runs; the manifest link there simply finds no file. */
+const PWA={prompt:null,installed:false,sw:false};
+function pwaContext(){ try{ return window.top===window&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'); }catch(e){ return false; } }
+function pwaStandalone(){ try{ return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: window-controls-overlay)').matches||navigator.standalone===true; }catch(e){ return false; } }
+function initPwa(){
+  window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); PWA.prompt=e; });
+  window.addEventListener('appinstalled',()=>{ PWA.prompt=null; PWA.installed=true; toast('Linework is installed. Open it from your home screen or app drawer.'); });
+  if(!pwaContext()||!('serviceWorker' in navigator)) return;
+  try{ navigator.serviceWorker.register('sw.js').then(()=>{ PWA.sw=true; }).catch(()=>{}); }catch(e){}
+}
+function installApp(){
+  if(pwaStandalone()){ toast('You are already using the installed app.'); return; }
+  if(PWA.prompt){ const p=PWA.prompt; PWA.prompt=null; p.prompt(); if(p.userChoice) p.userChoice.then(r=>{ if(r&&r.outcome!=='accepted') toast('Not installed. You can install it later from File.'); }).catch(()=>{}); return; }
+  if(!pwaContext()){ openModal('Install as app',el('p',{text:'To install Linework, open it from its own web address (for example your GitHub Pages copy), not from inside the Claude viewer. Then use the browser menu: Chrome on Android \u22ee then Add to home screen, then Install; Samsung Internet \u2261 then Add page to, then Home screen.'})); return; }
+  openModal('Install as app',el('p',{text:'Use the browser menu to install: Chrome on Android \u22ee then Add to home screen, then Install; Samsung Internet \u2261 then Add page to, then Home screen; Chrome or Edge on a computer, the install icon at the right end of the address bar. If the option is missing, reload the page once and try again.'}));
+}
 function updateChrome(){
   { const pb=$('#penBtn'); if(pb) pb.setAttribute('aria-pressed',String(!!S.pen)); }
   const H=S.history;
@@ -7434,7 +7464,7 @@ function wireKeys(){
 
 /* ============================== boot ============================== */
 function boot(){
-  S.prefs=loadPrefs(); applyTheme();
+  S.prefs=loadPrefs(); applyTheme(); initPwa();
   initHostDownloads(); wireChrome(); wireFtb(); wireImages(); buildLibrary(); wireLibrary(); wireProps(); wirePages(); wireKeys();
   const stored=loadLocal();
   S.doc=stored||newDoc();
